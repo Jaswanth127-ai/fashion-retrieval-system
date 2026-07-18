@@ -17,29 +17,29 @@ for the full comparison of alternatives and why this hybrid was chosen.
 ## Architecture
 
 ```
-                         +-------------------------------+
-                         |            INDEXER             |
-  raw image ───────────▶ |  1. Garment detector (crops)   |
-                         |  2. Per-crop attribute tag      |──▶ structured attrs
+                         +----------------------------------+
+                         |            INDEXER               |
+  raw image ───────────▶ |  1. Garment detector (crops)     |
+                         |  2. Per-crop attribute tag       |──▶ structured attrs
                          |     (garment_type, color,        |    {shirt: red, ...}
-                         |      pattern) via zero-shot        |
-                         |      CLIP classification            |
-                         |  3. Global CLIP image embedding    |──▶ scene/context vector
-                         +----------------┬--------------------+
+                         |      pattern) via zero-shot      |
+                         |      CLIP classification         |
+                         |  3. Global CLIP image embedding  |──▶ scene/context vector
+                         +----------------┬-----------------+
                                           ▼
                          Chroma vector DB (embedding + attrs as metadata)
 
-                         +-------------------------------+
-                         |           RETRIEVER            |
- query text ───────────▶ |  1. Parse into structured        |
-                         |     (garment, color) pairs +      |
-                         |     free-text context phrase       |
+                         +-------------------------------------+
+                         |           RETRIEVER                 |
+ query text ───────────▶ |  1. Parse into structured          |
+                         |     (garment, color) pairs +        |
+                         |     free-text context phrase        |
                          |  2. Stage 1: CLIP text embed  →     |
-                         |     ANN top-N from vector DB          |
-                         |  3. Stage 2: rerank top-N by            |
-                         |     attribute-overlap score blended       |
-                         |     with CLIP similarity                   |
-                         +----------------┬--------------------------+
+                         |     ANN top-N from vector DB        |
+                         |  3. Stage 2: rerank top-N by        |
+                         |     attribute-overlap score blended |
+                         |     with CLIP similarity            |
+                         +----------------┬--------------------+
                                           ▼
                                       top-k images
 ```
