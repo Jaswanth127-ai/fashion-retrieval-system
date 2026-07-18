@@ -1,0 +1,8 @@
+torch>=2.1.0
+torchvision>=0.16.0
+open_clip_torch>=2.24.0        # CLIP backbone (ViT-B/32 by default, swappable)
+ultralytics>=8.2.0              # YOLO-based garment/person detector (fine-tune-ready on DeepFashion2)
+chromadb>=0.5.0                 # embedded vector DB, zero infra to stand up
+pillow>=10.0.0
+numpy>=1.26.0
+tqdm>=4.66.0
